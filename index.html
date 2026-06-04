@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>江同学 — 个人介绍</title>
+  <meta name="description" content="江同学，金融专业，湖南涉外经济学院学生会主席">
+  <style>
+    /* ===== CSS Variables ===== */
+    :root {
+      --bg: #060B14;
+      --card-bg: #0D1321;
+      --card-border: rgba(255, 255, 255, 0.04);
+      --gold: #B8944C;
+      --gold-dim: rgba(184, 148, 76, 0.15);
+      --gold-border: rgba(184, 148, 76, 0.25);
+      --text: #D5CFC6;
+      --text-secondary: #888;
+      --text-muted: #999;
+      --nav-bg: rgba(6, 11, 20, 0.85);
+      --max-width: 680px;
+      --font-stack: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    }
+
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 56px;
+    }
+
+    body {
+      font-family: var(--font-stack);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 15px;
+      min-height: 100vh;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      text-align: center;
+      padding: 48px 20px 40px;
+      background: linear-gradient(180deg, #080c18 0%, #0d1321 60%, #060b14 100%);
+    }
+
+    .hero-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #9a8547, #b8944c);
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 700;
+      color: #060b14;
+      user-select: none;
+    }
+
+    .hero-name {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: rgba(213, 207, 198, 0.65);
+      margin-bottom: 12px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 4px 20px;
+      font-size: 13px;
+      color: var(--gold);
+    }
+
+    /* ===== Navigation ===== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      padding: 12px 20px;
+      background: var(--nav-bg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    @supports (backdrop-filter: blur(12px)) {
+      .nav {
+        backdrop-filter: blur(12px);
+      }
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.25s;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold);
+    }
+
+    .nav-link.active {
+      border-bottom-color: var(--gold);
+    }
+
+    /* ===== Sections ===== */
+    .section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 40px 20px 0;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+      padding-left: 12px;
+      border-left: 3px solid var(--gold);
+    }
+
+    /* ===== Cards ===== */
+    .card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 20px 24px;
+      border: 1px solid var(--card-border);
+    }
+
+    .card p {
+      color: rgba(213, 207, 198, 0.8);
+      line-height: 2.0;
+      margin-bottom: 12px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ===== Info Grid ===== */
+    .info-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .info-value {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* ===== Tags ===== */
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-size: 12px;
+      padding: 2px 12px;
+      border-radius: 12px;
+    }
+
+    /* ===== Experience ===== */
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .exp-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .exp-period {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .exp-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .exp-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 10px;
+      color: rgba(213, 207, 198, 0.8);
+      line-height: 1.8;
+    }
+
+    .exp-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    /* ===== Honors ===== */
+    .honors-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .honor-item {
+      font-size: 15px;
+      color: rgba(213, 207, 198, 0.85);
+      line-height: 1.6;
+    }
+
+    /* ===== Contact Placeholder ===== */
+    .contact-placeholder {
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .contact-hint {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      text-align: center;
+      padding: 48px 20px 32px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer p {
+      margin-bottom: 4px;
+    }
+
+    .footer-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ===== Responsive: Tablet & Mobile ===== */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 40px 16px 32px;
+      }
+
+      .hero-avatar {
+        width: 72px;
+        height: 72px;
+        font-size: 32px;
+      }
+
+      .hero-name {
+        font-size: 24px;
+      }
+
+      .section {
+        padding: 32px 16px 0;
+      }
+
+      .card {
+        padding: 16px 18px;
+      }
+
+      .nav {
+        gap: 20px;
+        padding: 10px 16px;
+      }
+
+      .nav-link {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-avatar {
+        width: 64px;
+        height: 64px;
+        font-size: 28px;
+      }
+
+      .hero-name {
+        font-size: 22px;
+        letter-spacing: 1px;
+      }
+
+      .nav {
+        gap: 16px;
+      }
+
+      .nav-link {
+        font-size: 11px;
+      }
+
+      .section-title {
+        font-size: 16px;
+      }
+
+      .card {
+        padding: 14px 16px;
+        border-radius: 8px;
+      }
+    }
+  </style>
+  <meta property="og:title" content="江同学 — 个人介绍">
+  <meta property="og:description" content="江同学，金融专业，湖南涉外经济学院学生会主席">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://13130078433-droid.github.io/Jiang/">
+  <meta property="og:image" content=""><!-- 部署后填入 OG 图片 URL -->
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-avatar" aria-hidden="true">江</div>
+    <h1 class="hero-name">江同学</h1>
+    <p class="hero-subtitle">金融专业 · 湖南涉外经济学院</p>
+    <span class="hero-badge">学生会主席</span>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav" aria-label="页面导航">
+    <a href="#about" class="nav-link">简介</a>
+    <a href="#experience" class="nav-link">经历</a>
+    <a href="#honors" class="nav-link">荣誉</a>
+    <a href="#contact" class="nav-link">联系</a>
+  </nav>
+
+  <main>
+  <!-- 基本信息 -->
+  <section class="section" id="about">
+    <h2 class="section-title">基本信息</h2>
+    <div class="card">
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">学校</span>
+          <span class="info-value">湖南涉外经济学院</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">专业</span>
+          <span class="info-value">金融学</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">职务</span>
+          <span class="info-value">校学生会主席</span>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">品学兼优</span>
+        <span class="tag">能力突出</span>
+        <span class="tag">领导力</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 个人简介 -->
+  <section class="section" id="bio">
+    <h2 class="section-title">个人简介</h2>
+    <div class="card">
+      <p>江同学，湖南涉外经济学院金融专业在校生，现任校学生会主席。自入学以来始终以高标准要求自己，专业成绩名列前茅，同时积极投身学生工作，展现出卓越的组织协调能力和领导才华。</p>
+      <p>性格沉稳务实，待人真诚，善于在团队中凝聚共识、推动协作。无论是策划大型校园活动还是处理日常学生事务，都以严谨认真的态度和出色的执行力赢得了师生的广泛认可。</p>
+      <p>"品学兼优，德才兼备"——这不仅是师长对他的评价，更是他一直以来身体力行的准则。</p>
+    </div>
+  </section>
+
+  <!-- 学生会经历 -->
+  <section class="section" id="experience">
+    <h2 class="section-title">学生会经历</h2>
+    <div class="card">
+      <div class="exp-header">
+        <h3 class="exp-title">校学生会主席</h3>
+        <span class="exp-period">2024 - 至今</span>
+      </div>
+      <ul class="exp-list">
+        <li>统筹学生会整体工作，下辖6个部门，服务全校两万余名学生</li>
+        <li>主持策划校园文化艺术节、迎新晚会等大型活动，累计参与人次 5000+</li>
+        <li>推动学生会制度改革，建立"部门轮值+项目负责"双轨机制，提升运转效率</li>
+        <li>搭建学生与校方沟通桥梁，任期内推动多项学生提案落地实施</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 荣誉奖项 -->
+  <section class="section" id="honors">
+    <h2 class="section-title">荣誉奖项</h2>
+    <div class="card">
+      <ul class="honors-list">
+        <li class="honor-item">🥇 国家奖学金</li>
+        <li class="honor-item">🥇 湖南省优秀学生干部</li>
+        <li class="honor-item">🥇 校级优秀学生标兵（连续两年）</li>
+        <li class="honor-item">🥇 全国大学生金融创新大赛省级二等奖</li>
+        <li class="honor-item">🥇 校级一等奖学金</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 联系方式 -->
+  <section class="section" id="contact">
+    <h2 class="section-title">联系方式</h2>
+    <div class="card contact-placeholder">
+      <p class="contact-hint">暂未开放，敬请期待</p>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>© 2026 江同学</p>
+    <p class="footer-sub">感谢您的关注</p>
+  </footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  var links = nav.querySelectorAll('.nav-link');
+  var sections = [];
+
+  // Collect sections that match nav links
+  links.forEach(function (link) {
+    var id = link.getAttribute('href').replace('#', '');
+    var section = document.getElementById(id);
+    if (section) {
+      sections.push({ id: id, el: section, link: link });
+    }
+  });
+
+  // Intersection Observer: highlight active nav link
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(
+      function (entries) {
+        var activeId = null;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            activeId = entry.target.id;
+          }
+        });
+        // Fallback: use first visible if none intersecting
+        if (!activeId && entries.length > 0) {
+          activeId = entries[0].target.id;
+        }
+        if (activeId) {
+          links.forEach(function (link) {
+            var href = link.getAttribute('href').replace('#', '');
+            if (href === activeId) {
+              link.classList.add('active');
+              link.setAttribute('aria-current', 'page');
+            } else {
+              link.classList.remove('active');
+              link.removeAttribute('aria-current');
+            }
+          });
+        }
+      },
+      { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
+    );
+
+    sections.forEach(function (s) {
+      observer.observe(s.el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
